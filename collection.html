@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#171714">
+  <title>Collections | Zarghun by Maikayeel</title>
+  <link rel="stylesheet" href="/src/style.css">
+</head>
+
+<body>
+
+  <header class="header">
+    <a href="/" class="logo">
+      <img src="/images/zarghun-logo.webp" alt="Zarghun Logo">
+    </a>
+
+    <nav class="navigation">
+      <a href="/">Home</a>
+      <a href="/#about">About</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+    <button
+  class="theme-toggle"
+  id="theme-toggle"
+  aria-label="Switch to light mode"
+  title="Switch theme"
+>
+  ☀️
+</button>
+  </header>
+
+  <main>
+    <section class="collections-page">
+      <p class="eyebrow">EXPLORE ZARGHUN</p>
+
+      <h1 id="collection-title">Our Collection</h1>
+
+      <p id="collection-description">
+        Discover our traditional collection.
+      </p>
+
+      <a href="/" class="secondary-button">
+        ← Back to Home
+      </a>
+
+    <div class="collection-toolbar">
+  <input
+    type="search"
+    id="collection-search"
+    placeholder="Search products..."
+  >
+
+  <select id="collection-sort" aria-label="Sort products">
+    <option value="featured">Featured</option>
+    <option value="price-low">Price: Low to High</option>
+    <option value="price-high">Price: High to Low</option>
+    <option value="name">Name: A to Z</option>
+  </select>
+</div>
+<p class="product-count" id="product-count">
+  Showing 0 products
+</p>
+   <div class="product-grid" id="collection-product-grid"></div>
+
+<!-- Product details dialog -->
+<dialog class="product-dialog" id="product-dialog">
+  <button class="dialog-close" id="dialog-close" aria-label="Close">
+    &times;
+  </button>
+
+  <div id="product-detail-content"></div>
+</dialog>
+
+</section>
+</main>
+
+  <footer class="footer">
+    <p>© 2026 Zarghun by Maikayeel. All rights reserved.</p>
+  </footer>
+
+  <script type="module" src="/src/collection.js"></script>
+
+</body>
+</html>

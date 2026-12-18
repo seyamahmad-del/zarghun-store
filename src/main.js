@@ -44,49 +44,87 @@ document.querySelector('#app').innerHTML = `
 
 
     <a class="header-button" href="#collections">Explore Store ↗</a>
+    <button class="cart-toggle" id="cart-toggle">
+  🛒 Cart
+  <span class="cart-count" id="cart-count">0</span>
+</button>
+    <button
+  class="theme-toggle"
+  id="theme-toggle"
+  aria-label="Switch to light mode"
+  title="Switch theme"
+>
+  ☀️
+</button>
   </header>
+  <!-- SHOPPING CART PANEL -->
+<section class="cart-panel" id="cart-panel" hidden>
+  <div class="cart-header">
+    <h2>Your Shopping Cart</h2>
+    <button id="close-cart" class="close-cart" aria-label="Close cart">
+      &times;
+    </button>
+  </div>
 
-  <main>
-    <section class="hero" id="home">
-      <div class="hero-content">
-        <p class="eyebrow">TRADITION · CRAFT · ELEGANCE</p>
+  <div id="cart-items" class="cart-items">
+    <p>Your cart is empty.</p>
+  </div>
 
-        <h1>
-          Tradition Never<br>
-          Goes <span>Out of Style.</span>
-        </h1>
+  <div class="cart-footer">
+    <p>
+      Total:
+      <strong id="cart-total">PKR 0</strong>
+    </p>
 
-        <p class="hero-description">
-          Discover the beauty of traditional Peshawari
-          fashion with Zarghun by Mai Kayeel.
-        </p>
+    <button id="checkout-whatsapp" class="whatsapp-order-btn" disabled>
+      Order on WhatsApp ↗
+    </button>
+  </div>
+</section>
+ <section class="hero" id="home">
+  <div class="hero-content">
+    <p class="eyebrow">TRADITIONAL PAKISTANI FASHION</p>
 
-        <div class="hero-actions">
-          <a href="#collections" class="primary-button">
-            Explore Collection ↗
-          </a>
+    <h1>
+      Tradition,<br>
+      <span>Reimagined.</span>
+    </h1>
 
-          <a href="#about" class="secondary-button">
-            Discover Our Story
-          </a>
-        </div>
+    <p class="hero-description">
+      Discover timeless Peshawari fashion,
+      traditional craftsmanship and elegance
+      with Zarghun by Maikayeel.
+    </p>
 
-        <div class="hero-note">
-          <span class="gold-dot"></span>
-          DELIVERY AVAILABLE ACROSS PAKISTAN
-        </div>
-      </div>
+    <div class="hero-actions">
+      <a href="#collections" class="primary-button">
+        Explore Collection ↗
+      </a>
 
-      <div class="hero-art">
-        <div class="art-circle"></div>
-        <div class="art-text">
-          <span>THE ART OF</span>
-          <strong>TRADITION</strong>
-          <span>MADE TIMELESS</span>
-        </div>
-        <div class="art-bottom">Z · M</div>
-      </div>
-    </section>
+      <a href="#about" class="secondary-button">
+        Discover Our Story
+      </a>
+    </div>
+
+    <div class="hero-note">
+      <span class="gold-dot"></span>
+      DELIVERY AVAILABLE ACROSS PAKISTAN
+    </div>
+  </div>
+
+  <div class="hero-image-wrapper">
+    <img
+      src="/images/zarghun-model.jpg"
+      alt="Zarghun traditional fashion model"
+      class="hero-model-image"
+    />
+
+    <div class="hero-image-caption">
+      <span>THE ZARGHUN COLLECTION</span>
+      <span>TRADITION · ELEGANCE</span>
+    </div>
+  </div>
+</section>
 
 
 <section class="trust-section" id="benefits">
@@ -133,6 +171,48 @@ document.querySelector('#app').innerHTML = `
 
         <p>Discover products inspired by our heritage.</p>
       </div>
+
+<div class="shop-collections">
+  <p class="eyebrow">EXPLORE ZARGHUN</p>
+  <h2>Shop by Collection</h2>
+  <p class="collection-intro">
+    Discover traditional style for every occasion.
+  </p>
+
+  <div class="collection-cards">
+
+    <a href="/collection.html?category=Peshawari%20Chappals" class="collection-card">
+      <div class="collection-card-content">
+        <h3>Peshawari Chappals</h3>
+        <span>Explore Collection ↗</span>
+      </div>
+    </a>
+
+    <a href="/collection.html?category=Traditional%20Shawls" class="collection-card">
+      <div class="collection-card-content">
+        <h3>Traditional Shawls</h3>
+        <span>Explore Collection ↗</span>
+      </div>
+    </a>
+
+    <a href="/collection.html?category=Premium%20Shoes" class="collection-card">
+      <div class="collection-card-content">
+        <h3>Premium Shoes</h3>
+        <span>Explore Collection ↗</span>
+      </div>
+    </a>
+
+    <a href="/collection.html?category=Traditional%20Mufflers" class="collection-card">
+      <div class="collection-card-content">
+        <h3>Traditional Mufflers</h3>
+        <span>Explore Collection ↗</span>
+      </div>
+    </a>
+
+    </div>  <!-- collection-cards -->
+</div>    <!-- shop-collections -->
+
+
 
       <div class="catalogue-controls">
         <input
@@ -325,6 +405,13 @@ function displayProducts() {
 
             <p>${product.description}</p>
             <p class="product-price">PKR ${product.price}</p>
+            <button
+  class="add-to-cart-btn"
+  data-product-id="${product.id}"
+  ${product.stockStatus === 'Out of Stock' ? 'disabled' : ''}
+>
+  + Add to Cart
+</button>
 
            
 ${product.stockStatus === 'Out of Stock'
@@ -416,16 +503,24 @@ ${product.stockStatus === 'Out of Stock'
     </button>
   `
   : `
-    <a
-      href="#"
-      class="whatsapp-order-btn"
-      id="detail-whatsapp"
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      <span>Enquire on WhatsApp</span>
-      <span>↗</span>
-    </a>
+  <button
+  type="button"
+  class="add-to-cart-btn"
+  id="detail-add-to-cart"
+>
+  + Add to Cart
+</button>
+
+<a
+  href="#"
+  class="whatsapp-order-btn"
+  id="detail-whatsapp"
+  target="_blank"
+  rel="noopener noreferrer"
+>
+  <span>Enquire on WhatsApp</span>
+   <span>↗</span>
+</a>
   `
 }
 
@@ -438,6 +533,35 @@ if (product.stockStatus !== 'Out of Stock') {
   const sizeSelect = document.querySelector('#product-size');
   const colorSelect = document.querySelector('#product-color');
   const whatsappButton = document.querySelector('#detail-whatsapp');
+  const addToCartButton = document.querySelector('#detail-add-to-cart');
+
+addToCartButton.addEventListener('click', () => {
+  const selectedSize = sizeSelect.value;
+  const selectedColor = colorSelect.value;
+
+  const existingItem = cart.find(item =>
+    item.productId === product.id &&
+    item.size === selectedSize &&
+    item.color === selectedColor
+  );
+
+  if (existingItem) {
+    existingItem.quantity++;
+  } else {
+    cart.push({
+      productId: product.id,
+      size: selectedSize,
+      color: selectedColor,
+      quantity: 1
+    });
+  }
+
+  renderCart();
+
+  productDialog.close();
+
+  cartPanel.hidden = false;
+});
 
   function updateWhatsAppLink() {
     const message = `
@@ -460,7 +584,7 @@ Thank you!
   }
 
   sizeSelect.addEventListener('change', updateWhatsAppLink);
-  colorSelect.addEventListener('change', updateWhatsAppLink);
+ colorSelect.addEventListener('change', updateWhatsAppLink);
 
   updateWhatsAppLink();
 }
@@ -527,3 +651,218 @@ navigation.querySelectorAll('a').forEach(link => {
 
 // Initial product rendering
 displayProducts();
+// DARK / LIGHT MODE
+const themeToggle = document.querySelector('#theme-toggle');
+// SHOPPING CART ELEMENTS
+const cartToggle = document.querySelector('#cart-toggle');
+const cartCount = document.querySelector('#cart-count');
+const cartPanel = document.querySelector('#cart-panel');
+const closeCart = document.querySelector('#close-cart');
+const cartItems = document.querySelector('#cart-items');
+const cartTotal = document.querySelector('#cart-total');
+const checkoutWhatsApp = document.querySelector('#checkout-whatsapp');
+
+// Load saved cart
+let cart = JSON.parse(localStorage.getItem('zarghun-cart')) || [];
+
+// DISPLAY SHOPPING CART
+function renderCart() {
+  cartItems.innerHTML = '';
+
+  if (cart.length === 0) {
+    cartItems.innerHTML = '<p>Your cart is empty.</p>';
+  }
+
+  let total = 0;
+  let itemCount = 0;
+
+  cart.forEach(item => {
+    const product = storeProducts.find(
+      product => product.id === item.productId
+    );
+
+    if (!product) return;
+
+    const itemTotal = product.price * item.quantity;
+
+    total += itemTotal;
+    itemCount += item.quantity;
+
+    cartItems.innerHTML += `
+      <div class="cart-item">
+        <h3>${product.name}</h3>
+        <p>Size: ${item.size || 'Not selected'}</p>
+        <p>Color: ${item.color || 'Not selected'}</p>
+        <p>PKR ${product.price} × ${item.quantity}</p>
+        <strong>PKR ${itemTotal}</strong>
+
+        <div class="cart-quantity">
+          <button data-action="decrease" data-id="${product.id}">−</button>
+          <span>${item.quantity}</span>
+          <button data-action="increase" data-id="${product.id}">+</button>
+          <button data-action="remove" data-id="${product.id}">
+            Remove
+          </button>
+        </div>
+      </div>
+    `;
+  });
+
+  cartCount.textContent = itemCount;
+  cartTotal.textContent = `PKR ${total}`;
+
+  localStorage.setItem('zarghun-cart', JSON.stringify(cart));
+
+  checkoutWhatsApp.disabled = cart.length === 0;
+}
+
+// ADD PRODUCTS TO CART
+productGrid.addEventListener('click', (event) => {
+  const button = event.target.closest('.add-to-cart-btn');
+
+  if (!button) return;
+
+  const productId = Number(button.dataset.productId);
+
+  const existingItem = cart.find(
+    item => item.productId === productId
+  );
+
+  if (existingItem) {
+    existingItem.quantity++;
+  } else {
+    cart.push({
+      productId: productId,
+      quantity: 1
+    });
+  }
+
+  renderCart();
+
+  button.textContent = '✓ Added to Cart';
+
+  setTimeout(() => {
+    button.textContent = '+ Add to Cart';
+  }, 1200);
+});
+
+// CART QUANTITY CONTROLS
+cartItems.addEventListener('click', (event) => {
+  const button = event.target.closest('button[data-action]');
+
+  if (!button) return;
+
+  const productId = Number(button.dataset.id);
+  const action = button.dataset.action;
+
+  const item = cart.find(item => item.productId === productId);
+
+  if (!item) return;
+
+  if (action === 'increase') {
+    item.quantity++;
+  }
+
+  if (action === 'decrease') {
+    item.quantity--;
+
+    if (item.quantity <= 0) {
+      cart = cart.filter(item => item.productId !== productId);
+    }
+  }
+
+  if (action === 'remove') {
+    cart = cart.filter(item => item.productId !== productId);
+  }
+
+  renderCart();
+});
+
+// OPEN CART
+cartToggle.addEventListener('click', () => {
+  cartPanel.hidden = false;
+});
+
+// CLOSE CART
+closeCart.addEventListener('click', () => {
+  cartPanel.hidden = true;
+});
+
+// CLOSE CART WHEN CLICKING OUTSIDE
+document.addEventListener('click', (event) => {
+  if (
+    !cartPanel.contains(event.target) &&
+    !cartToggle.contains(event.target) &&
+    !cartPanel.hidden
+  ) {
+    cartPanel.hidden = true;
+  }
+});
+
+// INITIALIZE CART
+renderCart();
+// WHATSAPP CHECKOUT
+checkoutWhatsApp.addEventListener('click', () => {
+  if (cart.length === 0) return;
+
+  let message = `Hello Zarghun!
+
+I would like to place an order:
+
+`;
+
+  let total = 0;
+
+  cart.forEach(item => {
+    const product = storeProducts.find(
+      product => product.id === item.productId
+    );
+
+    if (!product) return;
+
+    const itemTotal = product.price * item.quantity;
+    total += itemTotal;
+
+   message += `${product.name}
+Size: ${item.size || 'Not selected'}
+Color: ${item.color || 'Not selected'}
+Quantity: ${item.quantity}
+Price: PKR ${itemTotal}
+
+`;
+  });
+
+  message += `Total: PKR ${total}
+
+Please confirm my order.`;
+
+  const whatsappURL =
+    `https://wa.me/923485000877?text=${encodeURIComponent(message)}`;
+
+  window.open(whatsappURL, '_blank');
+});
+
+// Load saved theme
+const savedTheme = localStorage.getItem('zarghun-theme');
+
+if (savedTheme === 'light') {
+  document.body.classList.add('light-mode');
+}
+
+themeToggle.textContent =
+  document.body.classList.contains('light-mode') ? '🌙' : '☀️';
+
+themeToggle.addEventListener('click', () => {
+  document.body.classList.toggle('light-mode');
+
+  const isLightMode = document.body.classList.contains('light-mode');
+
+  localStorage.setItem('zarghun-theme', isLightMode ? 'light' : 'dark');
+
+  themeToggle.textContent = isLightMode ? '🌙' : '☀️';
+
+  themeToggle.setAttribute(
+    'aria-label',
+    isLightMode ? 'Switch to dark mode' : 'Switch to light mode'
+  );
+});
